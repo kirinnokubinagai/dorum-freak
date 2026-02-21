@@ -1,0 +1,41 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.backends"
+
+[project]
+name = "dorum-freak"
+version = "0.1.0"
+description = "Air drum desktop app using camera and YOLO detection"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = [
+    "opencv-python>=4.9.0",
+    "ultralytics>=8.1.0",
+    "numpy>=1.26.0",
+    "sounddevice>=0.4.6",
+    "mido>=1.3.0",
+    "soundfile>=0.12.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.2.0",
+]
+gui = [
+    "PySide6>=6.6.0",
+]
+
+[project.scripts]
+dorum-freak = "dorum_freak.main:main"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
