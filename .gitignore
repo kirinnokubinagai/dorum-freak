@@ -24,3 +24,8 @@ env/
 !assets/sounds/.gitkeep
 .DS_Store
 Thumbs.db
+.grepai/
+.direnv/
+node_modules/
+electron/dist/
+electron/release/

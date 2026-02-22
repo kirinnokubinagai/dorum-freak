@@ -1,0 +1,10 @@
+appId: com.dorum-freak.app
+productName: dorum-freak
+directories:
+  output: release
+mac:
+  target: dmg
+  category: public.app-category.music
+files:
+  - dist/**/*
+  - resources/**/*

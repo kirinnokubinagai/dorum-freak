@@ -3,7 +3,7 @@
 import cv2
 import numpy as np
 
-from dorum_freak.config.drum_layout import DrumPad, DrumLayout
+from dorum_freak.config.drum_layout import DrumLayout, DrumPad
 
 
 class ARRenderer:
@@ -47,12 +47,22 @@ class ARRenderer:
             pad.color,
             -1,
         )
+        # Border ring for better visibility
+        cv2.circle(frame, (pad.x, pad.y), pad.radius, (255, 255, 255), 1)
+
+        # Center text using getTextSize
+        font = cv2.FONT_HERSHEY_SIMPLEX
+        font_scale = 0.5
+        thickness = 1
+        (text_w, text_h), _ = cv2.getTextSize(pad.name, font, font_scale, thickness)
+        text_x = pad.x - text_w // 2
+        text_y = pad.y + text_h // 2
         cv2.putText(
             frame,
             pad.name,
-            (pad.x - 20, pad.y + 5),
-            cv2.FONT_HERSHEY_SIMPLEX,
-            0.5,
+            (text_x, text_y),
+            font,
+            font_scale,
             (255, 255, 255),
-            1,
+            thickness,
         )

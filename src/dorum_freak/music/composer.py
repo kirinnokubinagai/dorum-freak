@@ -76,9 +76,7 @@ class DrumComposer:
         Args:
             pattern_names: パターン名の順序リスト
         """
-        self._arrangement = [
-            name for name in pattern_names if name in self._patterns
-        ]
+        self._arrangement = [name for name in pattern_names if name in self._patterns]
 
     @property
     def patterns(self) -> dict[str, DrumPattern]:

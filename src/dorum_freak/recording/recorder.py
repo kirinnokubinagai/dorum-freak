@@ -92,14 +92,20 @@ class DrumRecorder:
 
             track.append(
                 mido.Message(
-                    "note_on", channel=9, note=note,
-                    velocity=hit.velocity, time=delta,
+                    "note_on",
+                    channel=9,
+                    note=note,
+                    velocity=hit.velocity,
+                    time=delta,
                 )
             )
             track.append(
                 mido.Message(
-                    "note_off", channel=9, note=note,
-                    velocity=0, time=ticks_per_beat // 4,
+                    "note_off",
+                    channel=9,
+                    note=note,
+                    velocity=0,
+                    time=ticks_per_beat // 4,
                 )
             )
             prev_tick = tick + ticks_per_beat // 4
